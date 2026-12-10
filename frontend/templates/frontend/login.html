@@ -1,0 +1,19 @@
+{% extends "frontend/auth_base.html" %}
+{% load static %}
+{% block title %}Connexion{% endblock %}
+{% block auth_content %}
+<h1>Connexion</h1>
+<form id="login-form" class="form" novalidate>
+  <div class="field">
+    <label for="email">Adresse email</label>
+    <input id="email" name="email" type="email" autocomplete="username" required>
+  </div>
+  <div class="field">
+    <label for="password">Mot de passe</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+  </div>
+  <p class="form-error" role="alert" hidden></p>
+  <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+</form>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/login.js' %}"></script>{% endblock %}

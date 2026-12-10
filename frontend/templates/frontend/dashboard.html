@@ -1,0 +1,37 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<h1>Bonjour {{ user.full_name }}</h1>
+<p class="lede">Vous êtes connecté en tant que {{ user.role.label|lower }}.</p>
+
+<section class="tiles" aria-label="Actions">
+  <a class="tile tile-feature" href="{% url 'generator' %}">
+    <span class="tile-sample" aria-hidden="true">k7#Rv@2mQ!x9</span>
+    <span class="tile-title">Générer un mot de passe</span>
+    <span class="tile-text">Longueur, types de caractères, plusieurs résultats à la fois.</span>
+  </a>
+  {% if user.is_administrator %}
+  <a class="tile" href="{% url 'user-create' %}">
+    <span class="tile-title">Créer un compte</span>
+    <span class="tile-text">L'utilisateur reçoit une invitation pour choisir son mot de passe.</span>
+  </a>
+  <a class="tile" href="{% url 'users' %}">
+    <span class="tile-title">Gérer les utilisateurs</span>
+    <span class="tile-text">Renvoyer une invitation, désactiver un compte.</span>
+  </a>
+  {% endif %}
+</section>
+
+{% if user.is_administrator %}
+<section class="stats" id="stats" aria-label="Comptes" aria-busy="true">
+  <h2>Comptes</h2>
+  <dl class="stat-row">
+    <div><dt>Actifs</dt><dd data-stat="active">–</dd></div>
+    <div><dt>En attente d'activation</dt><dd data-stat="pending">–</dd></div>
+    <div><dt>Désactivés</dt><dd data-stat="disabled">–</dd></div>
+  </dl>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if user.is_administrator %}<script type="module" src="{% static 'js/dashboard.js' %}"></script>{% endif %}{% endblock %}

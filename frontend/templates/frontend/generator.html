@@ -1,0 +1,45 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block title %}Générateur{% endblock %}
+{% block content %}
+<h1>Générateur de mots de passe</h1>
+
+<div class="generator">
+  <form id="gen-form" class="panel form" novalidate>
+    <div class="field">
+      <div class="field-head">
+        <label for="length">Longueur</label>
+        <output id="length-value" for="length">16</output>
+      </div>
+      <input id="length" type="range" min="8" max="64" value="16">
+    </div>
+
+    <fieldset class="checks">
+      <legend>Caractères</legend>
+      <label class="check"><input type="checkbox" id="uppercase" checked> Majuscules <span class="sample">A–Z</span></label>
+      <label class="check"><input type="checkbox" id="lowercase" checked> Minuscules <span class="sample">a–z</span></label>
+      <label class="check"><input type="checkbox" id="digits" checked> Chiffres <span class="sample cls-digit">0–9</span></label>
+      <label class="check"><input type="checkbox" id="special" checked> Caractères spéciaux <span class="sample cls-symbol">!#$%</span></label>
+      <label class="check"><input type="checkbox" id="exclude_ambiguous"> Exclure les caractères ambigus <span class="sample">O 0 I l 1 |</span></label>
+    </fieldset>
+
+    <div class="field field-inline">
+      <label for="count">Nombre de mots de passe</label>
+      <input id="count" type="number" min="1" max="20" value="1" inputmode="numeric">
+    </div>
+
+    <p class="form-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-primary btn-block">Générer</button>
+  </form>
+
+  <section class="results" aria-live="polite">
+    <div class="strength" id="strength" hidden>
+      <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p><strong id="strength-label"></strong> <span class="muted" id="strength-bits"></span></p>
+    </div>
+    <ol class="pw-list" id="pw-list"></ol>
+    <p class="empty muted" id="pw-empty">Réglez les options puis générez. Les mots de passe ne sont ni enregistrés ni conservés.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/generator.js' %}"></script>{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block title %}Utilisateurs{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Utilisateurs</h1>
+  <a class="btn btn-primary" href="{% url 'user-create' %}">Créer un compte</a>
+</div>
+
+<form id="filters" class="filters" role="search">
+  <input type="search" id="search" placeholder="Nom ou email" aria-label="Rechercher par nom ou email">
+  <select id="role" aria-label="Filtrer par rôle">
+    <option value="">Tous les rôles</option>
+    <option value="SUPER_ADMIN">Super Administrateur</option>
+    <option value="ADMIN">Administrateur</option>
+    <option value="EMPLOYEE">Employé</option>
+  </select>
+  <select id="status" aria-label="Filtrer par statut">
+    <option value="">Tous les statuts</option>
+    <option value="active">Actifs</option>
+    <option value="pending">En attente d'activation</option>
+    <option value="disabled">Désactivés</option>
+  </select>
+</form>
+
+<p class="notice" role="status" hidden></p>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Créé le</th><th><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody id="users-body"></tbody>
+  </table>
+</div>
+<p class="empty muted" id="users-empty" hidden>Aucun compte ne correspond à ces filtres.</p>
+
+<nav class="pager" aria-label="Pagination">
+  <button type="button" class="btn btn-ghost" id="prev">Précédent</button>
+  <span id="page-info" class="muted"></span>
+  <button type="button" class="btn btn-ghost" id="next">Suivant</button>
+</nav>
+
+<dialog id="confirm-dialog" class="dialog">
+  <form method="dialog">
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn btn-ghost">Annuler</button>
+      <button value="ok" class="btn btn-primary" id="confirm-ok">Confirmer</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/users.js' %}"></script>{% endblock %}

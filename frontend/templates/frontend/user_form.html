@@ -1,0 +1,38 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block title %}Créer un compte{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'users' %}">Retour aux utilisateurs</a>
+<h1>Créer un compte</h1>
+<p class="lede">Un mot de passe temporaire est généré et chiffré automatiquement. L'utilisateur reçoit un email pour choisir le sien.</p>
+
+<form id="user-form" class="panel form form-narrow" novalidate>
+  <div class="field">
+    <label for="full_name">Nom complet</label>
+    <input id="full_name" name="full_name" autocomplete="off" maxlength="150" required placeholder="Jean Rakoto">
+    <p class="field-error" data-for="full_name"></p>
+  </div>
+  <div class="field">
+    <label for="email">Adresse email</label>
+    <input id="email" name="email" type="email" autocomplete="off" maxlength="254" required placeholder="jean@example.com">
+    <p class="field-error" data-for="email"></p>
+  </div>
+  <div class="field">
+    <label for="role">Rôle</label>
+    <select id="role" name="role" required><option value="">Chargement…</option></select>
+    <p class="field-error" data-for="role"></p>
+  </div>
+  <p class="form-error" role="alert" hidden></p>
+  <button type="submit" class="btn btn-primary">Créer le compte et envoyer l'invitation</button>
+</form>
+
+<div class="panel success" id="created" hidden>
+  <h2>Compte créé</h2>
+  <p>Une invitation a été envoyée à <strong id="created-email"></strong>. Le lien est valable une seule fois.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{% url 'user-create' %}">Créer un autre compte</a>
+    <a class="btn btn-ghost" href="{% url 'users' %}">Voir les utilisateurs</a>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/user_form.js' %}"></script>{% endblock %}

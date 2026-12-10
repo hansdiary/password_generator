@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr">
+<body style="font-family: Arial, sans-serif; color: #17201b; line-height: 1.5;">
+  <p>Bonjour {{ full_name }},</p>
+  <p>Un compte vient d'être créé pour vous. Pour l'activer, choisissez votre mot de passe :</p>
+  <p><a href="{{ invitation_url }}" style="display:inline-block;padding:10px 18px;background:#1f6b4f;color:#ffffff;text-decoration:none;border-radius:6px;">Choisir mon mot de passe</a></p>
+  <p>Ce lien ne fonctionne qu'une seule fois et expire dans {{ ttl_hours }} heures.</p>
+  <p style="color:#5b6660;font-size:13px;">Si vous n'attendiez pas ce message, ignorez-le : aucun accès ne sera ouvert sans votre action.</p>
+</body>
+</html>
