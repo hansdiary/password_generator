@@ -4,6 +4,11 @@ Application Django / Django REST Framework : génération de mots de passe avec
 `secrets`, création de comptes par invitation, hachage Argon2, trois rôles
 hiérarchiques, documentation OpenAPI.
 
+## Aperçu du projet
+![Capture du dashboard](public/images/dashboard.png)
+![Capture du dashboard](public/images/generateur.png)
+![Capture du dashboard](public/images/users.png)
+
 ## Démarrage en local
 
 ```bash
